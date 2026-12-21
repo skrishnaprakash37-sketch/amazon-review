@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>ReviewLens | Product review sentiment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="ReviewLens home"><span class="brand-mark">R</span> ReviewLens</a>
+    <span class="topbar-note"><span class="status-dot"></span> Sentiment workspace</span>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">PRODUCT REVIEW INTELLIGENCE</p>
+        <h1>Understand how customers <span>really feel.</span></h1>
+        <p class="hero-description">Train a sentiment model on labeled reviews, then try it on a product review of your own.</p>
+      </div>
+      <div class="hero-badge" aria-hidden="true">
+        <span class="badge-icon">✳</span>
+        <span>Scikit-learn<br><strong>ML powered</strong></span>
+      </div>
+    </section>
+
+    <section class="metrics-grid" aria-label="Model evaluation">
+      <article class="metric-card">
+        <span class="metric-label">TEST ACCURACY</span>
+        <strong class="metric-value" id="accuracy">—</strong>
+        <span class="metric-footnote">Held-out review set</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">POSITIVE F1-SCORE</span>
+        <strong class="metric-value" id="f1-score">—</strong>
+        <span class="metric-footnote">Positive class performance</span>
+      </article>
+      <article class="metric-card metric-card-wide">
+        <span class="metric-label">REVIEWS IN DATASET</span>
+        <strong class="metric-value" id="total-reviews">—</strong>
+        <span class="metric-footnote" id="class-counts">Loading dataset…</span>
+      </article>
+    </section>
+
+    <section class="workspace-grid">
+      <article class="panel predict-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">TRY THE MODEL</p>
+            <h2>Analyze a review</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">⌁</span>
+        </div>
+        <label class="field-label" for="review-input">PRODUCT REVIEW</label>
+        <textarea id="review-input" maxlength="5000" placeholder="For example: The headphones sound fantastic and the battery lasts all day."></textarea>
+        <div class="input-footer">
+          <span id="char-count">0 / 5,000</span>
+          <button class="button button-primary" id="analyze-button" type="button">Analyze sentiment <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="prediction-result" class="prediction-result" role="status" aria-live="polite" hidden></div>
+        <div class="sample-prompts">
+          <span>Try one:</span>
+          <button class="sample-chip" type="button" data-review="Excellent quality, easy to use, and worth every penny.">Positive</button>
+          <button class="sample-chip" type="button" data-review="Stopped working after two days. Very disappointing.">Negative</button>
+        </div>
+      </article>
+
+      <article class="panel dataset-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR TRAINING DATA</p>
+            <h2>Dataset</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">▤</span>
+        </div>
+        <p class="panel-description">Upload a labeled CSV to train and evaluate a fresh model. Your upload stays in this app's memory and is not saved to disk.</p>
+        <form id="upload-form">
+          <label class="upload-zone" for="dataset-file">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong>Choose a CSV file</strong>
+            <span id="file-name">or drag it here · max 2 MB</span>
+          </label>
+          <input id="dataset-file" name="file" type="file" accept=".csv,text/csv" hidden>
+          <button class="button button-secondary" id="upload-button" type="submit">Upload &amp; train model</button>
+        </form>
+        <a class="download-link" href="/download/sample-dataset.csv">↓ Download the sample dataset</a>
+        <div class="format-hint">
+          <strong>CSV format</strong>
+          <code>review,sentiment</code>
+          <span>Use positive / negative labels. Headers may also be <code>text,label</code>.</span>
+        </div>
+        <div id="upload-message" class="upload-message" role="status" aria-live="polite" hidden></div>
+      </article>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="panel-heading preview-heading">
+        <div>
+          <p class="eyebrow">DATA PREVIEW</p>
+          <h2>Reviews in the current dataset</h2>
+        </div>
+        <span id="preview-count" class="preview-count">— examples</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>REVIEW</th><th>SENTIMENT</th></tr></thead>
+          <tbody id="dataset-preview"><tr><td colspan="2" class="empty-row">Loading sample reviews…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer><span>ReviewLens</span><span>TF-IDF features · Logistic Regression · 80/20 holdout</span></footer>
+  </main>
+</body>
+</html>
